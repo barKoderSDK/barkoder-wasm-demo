@@ -26,12 +26,12 @@ Download or clone the repository.
 #### Make sure to include the Vue.js library:
 
 ```html
-<script src="https://unpkg.com/vue@3/dist/vue.esm-browser.js"></script>
+<script src="https://unpkg.com/vue@3.5.13/dist/vue.esm-browser.js"></script>
 ```
 
 You can also use direct import, as we've used in our ```demoApp.js``` to include it directly
 ```javascript
-import { createApp, ref , isProxy, toRaw} from 'https://unpkg.com/vue@3/dist/vue.esm-browser.js'
+import { createApp, ref , isProxy, toRaw} from 'https://unpkg.com/vue@3.5.13/dist/vue.esm-browser.js'
 ```
 
 As you know there are other ways to include vue, we won't go into other methods to develop a vue3 app.
@@ -39,7 +39,7 @@ Keep in mind this is the development vue3 version, in producton one would use:
 
 
 ```javascript
-import { createApp, ref, isProxy, toRaw } from 'https://unpkg.com/vue@3/dist/vue.global.prod.js';
+import { createApp, ref, isProxy, toRaw } from 'https://unpkg.com/vue@3.5.13/dist/vue.esm-browser.prod.js';
 ```
 
 
@@ -95,6 +95,6 @@ Use the application through the mounted #wasmApp element.
 
 [barKoder SDK](https://barkoder.com) uses a license to operate. Once one is obtained it can be used within the ```setBarkoderWasmScanner``` method.
 
-Running the barKoder Barcode Scanner SDK without a valid trial or production license will result in all successful barcode scan results being partially masked with asterisks (*). Don't worry, though! You can easily get a trial license by registering on the barKoder Portal and using the self-service [Evaluation License Generation](https://barkoder.com/request-quote).
+Running the barKoder Barcode Scanner SDK without a valid trial or production license will result in all successful barcode scan results being partially masked with asterisks (*). Don't worry, though! You can easily get a trial license by registering on the barKoder Portal and using the self-service [Evaluation License Generation](https://barkoder.com/trial).
 
-Each trial license is valid for 30 days and can be used on up to 50 devices.
+Each trial license is valid for 30 days and can be used on up to 25 devices.
