@@ -1,4 +1,4 @@
-import { createApp, ref , isProxy, toRaw} from 'https://unpkg.com/vue@3/dist/vue.esm-browser.js'
+import { createApp, ref , isProxy, toRaw} from 'https://unpkg.com/vue@3.5.13/dist/vue.esm-browser.js'
 
 createApp({
     data() {
@@ -252,6 +252,7 @@ createApp({
         },
         'selections.template': async function (newVal, oldVal) {
                 this.selections.syms = await this.Barkoder.applyTemplate('./js/templates.json', newVal);            
+                this.Barkoder.setImageResultEnabled(true); //a template switches the result image off; the result box shows it
         },
         'selections.speed': function (newVal){
             let ret = this.Barkoder.setDecodingSpeed(Number(newVal));
@@ -409,7 +410,7 @@ createApp({
                 
                 let imageData = result.capturedFrame;
                 
-                if (canvas) {
+                if (canvas && imageData) { //no image when image results are off
 
                     var ctx = canvas.getContext('2d');
                     
@@ -483,7 +484,7 @@ createApp({
 
                 }
 
-                if (imageFullScreen) {
+                if (imageFullScreen && imageData) {
 
                     fitToContainer(imageFullScreen, imageData);
                     
@@ -761,11 +762,27 @@ createApp({
 
             let self = this;
 
-            //this line cannot be empty, you can put any string to get Invalid Key and essentially activate the scanner but scan results will be masked
-            let license_key = "just-an-empty-string"; //this is where you input your license key generated on the barkoder portal
+            //your barKoder license key (a free trial key: https://barkoder.com/trial); with this placeholder the scanner
+            //runs, but masks part of each result
+            let license_key = "YOUR_LICENSE_KEY";
 
+            //wasmPath is the folder: each build loads its own file from it (barkoder.wasm, or barkoder_nosimd.wasm
+            //where the browser has no SIMD)
+            this.Barkoder = await BarkoderSDK.initialize(license_key, { wasmPath: './js/' });
 
-            this.Barkoder = await BarkoderSDK.initialize(license_key, { wasmPath: './js/barkoder.wasm' });
+            //the SDK sends its events to the scanner object, not to document
+            this.Barkoder.addEventListener("startScanner", function(e) {
+
+                let active_camera = self.Barkoder.getActiveCamera();
+
+                if(active_camera)
+                    self.selections.active_camera = active_camera.id
+            });
+
+            this.Barkoder.addEventListener("stopScanner", function(e) {
+                self.flags.mode = 'initial';
+                self.flags.showResultBox = false;
+            });
 
             this.cameras = await this.Barkoder.getCameras();
             
@@ -793,24 +810,14 @@ createApp({
         await this.readTemplate();
 
         this.selections.syms = await this.Barkoder.applyTemplate('./js/templates.json', 'all');
+        this.Barkoder.setImageResultEnabled(true); //a template switches the result image off; the result box shows it
 
     },
     created () {
 
         let self = this;
 
-        document.addEventListener("startScanner", function(e) {
-
-            let active_camera = self.Barkoder.getActiveCamera();
-
-            if(active_camera)
-                self.selections.active_camera = active_camera.id
-        });
-        
-        document.addEventListener("stopScanner", function(e) {
-            self.flags.mode = 'initial';
-            self.flags.showResultBox = false;
-        });
+        //the scanner's events (startScanner, stopScanner) are listened to in setBarkoderWasmScanner, on the scanner object
         
     },
 }).mount('#wasmApp')
