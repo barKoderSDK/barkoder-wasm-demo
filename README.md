@@ -51,6 +51,9 @@ import { createApp, ref, isProxy, toRaw } from 'https://unpkg.com/vue@3.5.13/dis
 <script type="text/javascript" src="js/barkoder-umd.js"></script>
 ```
 
+The files in `js/` (`barkoder-umd.js`, `barkoder.wasm` and `barkoder_nosimd.wasm`) are barKoder Web SDK 1.7.6, as npm's
+`barkoder-wasm` package has them; replace all three together when you update.
+
 
 ## Running the Application
 
